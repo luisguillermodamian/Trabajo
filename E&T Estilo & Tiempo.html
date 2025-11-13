@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E&T - Estilo & Tiempo</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'EB Garamond', serif;
+        }
+        
+        header {
+            background-color: #000;
+            padding: 15px 0;
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+        }
+        
+        .logo {
+            font-family: 'EB Garamond', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 3px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+        
+        nav a {
+            font-family: 'Lato', sans-serif;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            transition: opacity 0.3s;
+        }
+        
+        nav a:hover {
+            opacity: 0.7;
+        }
+        
+        .cart-link {
+            font-weight: 700;
+        }
+        
+        #cart-count {
+            font-family: 'Lato', sans-serif;
+            background-color: #d4af37;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .hero {
+            background-color: #1e1e1e;
+            padding: 40px 20px;
+        }
+
+        .hero-grid {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 60px;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-item {
+            text-align: center;
+            flex: 0 1 calc(50% - 30px);
+            min-width: 280px;
+            max-width: 600px;
+        }
+
+        .hero-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: block;
+        }
+
+        .hero-item img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.6);
+        }
+
+        .hero-label {
+            margin-top: 16px;
+            font-size: 22px;
+            color: #d4af37;
+            font-family: 'EB Garamond', serif;
+            font-weight: 400;
+        }
+        
+        .brand-box {
+            text-align: center;
+            background-color: #111;
+            color: #d4af37;
+            padding: 80px 50px;
+        }
+        
+        .brand-box h2 {
+            font-family: 'EB Garamond', serif;
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+        
+        .brand-box p {
+            font-family: 'Lato', sans-serif;
+            font-size: 18px;
+            color: #ccc;
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+        
+        .brand-box a {
+            font-family: 'Lato', sans-serif;
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background-color: #d4af37;
+            color: #000;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.3s;
+        }
+        
+        .brand-box a:hover {
+            background-color: #b8941f;
+        }
+        
+        footer {
+            background-color: #000;
+            padding: 40px 0;
+            border-top: 3px solid #d4af37;
+            text-align: center;
+        }
+        
+        footer p {
+            font-family: 'Lato', sans-serif;
+            color: #d4af37;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        footer a {
+            font-family: 'Lato', sans-serif;
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: opacity 0.3s;
+            font-weight: 400;
+        }
+        
+        footer a:hover {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                gap: 40px;
+            }
+            
+            .hero-item {
+                flex: 0 1 calc(50% - 20px);
+            }
+            
+            .hero-label {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 30px;
+            }
+            
+            nav ul {
+                gap: 20px;
+            }
+            
+            nav a {
+                font-size: 14px;
+            }
+            
+            .hero {
+                padding: 30px 15px;
+            }
+            
+            .hero-grid {
+                gap: 30px;
+            }
+            
+            .hero-item {
+                flex: 0 1 100%;
+                max-width: 500px;
+            }
+            
+            .hero-label {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 20px 10px;
+            }
+            
+            .hero-grid {
+                gap: 25px;
+            }
+            
+            .hero-label {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">E&T</div>
+            <nav>
+                <ul>
+                    <li><a href="E&T Estilo & Tiempo.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="carrito.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Carrito</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-item">
+                <img src="imagenes/Rolex Submariner.jpg" alt="Rolex Submariner">
+                <p class="hero-label">Rolex Submariner</p>
+            </div>
+            <div class="hero-item">
+                <img src="imagenes/Patek Philippe Nautilus.jpg" alt="Patek Philippe Nautilus">
+                <p class="hero-label">Patek Philippe Nautilus</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="brand-box">
+        <h2>Estilo &amp; Tiempo</h2>
+        <p>Descubre la unión perfecta entre sofisticación y precisión. En E&T ofrecemos los relojes más icónicos de las marcas más prestigiosas del mundo, combinando lujo, diseño y excelencia mecánica.</p>
+        <a href="productos.html">Explorar Colección</a>
+    </section>
+
+    <footer>
+        <p>© 2025 E&T - Estilo & Tiempo. Todos los derechos reservados.</p>
+        <p>
+            <a href="nosotros.html">Sobre Nosotros</a> |
+            <a href="productos.html">Catálogo</a> |
+            <a href="contacto.html">Contacto</a>
+            <a href="carrito.html">Carrito</a>
+        </p>
+    </footer>
+    <script src="carrito.js"></script>
+</body>
+</html>

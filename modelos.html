@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelos - E&T</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .brand-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #d4af37;
+        }
+        .brand-header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .brand-header p {
+            color: #fff;
+            font-size: 1.2rem;
+        }
+        .back-button {
+            display: inline-block;
+            margin: 20px;
+            padding: 12px 30px;
+            background: #d4af37;
+            color: #000;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .back-button:hover {
+            background: #c5a028;
+            transform: translateY(-2px);
+        }
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .producto-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .producto-imagen {
+            width: 100%;
+            height: 300px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #d4af37;
+        }
+        .producto-info {
+            padding: 20px;
+        }
+        .producto-nombre {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        .producto-descripcion {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .producto-precio {
+            font-size: 1.8rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .btn-agregar {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-agregar:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+        .btn-agregar:active {
+            transform: scale(0.95);
+        }
+        .no-productos {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">E&T</div>
+            <nav>
+                <ul>
+                    <li><a href="E&T Estilo & Tiempo.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="carrito.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i> Carrito (<span id="cart-count">0</span>)
+                    </a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <a href="productos.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Volver a Marcas
+    </a>
+    <div class="brand-header">
+        <h1 id="brand-name">Cargando...</h1>
+        <p id="brand-description">Seleccione su modelo favorito</p>
+    </div>
+    <div class="productos-grid" id="productos-container">
+    </div>
+    <footer>
+        <p>© 2025 E&T - Estilo & Tiempo. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/carrito.js"></script>
+    <script src="js/modelos.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - E&T</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .logo-container {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-sizing: border-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .hero-item {
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .hero-item:hover {
+            transform: translateY(-15px);
+        }
+        .hero-item:hover .logo-container {
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.4),
+                        0 0 30px rgba(212, 175, 55, 0.2);
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            transform: scale(1.02);
+        }
+        .hero-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .hero-item:hover::before {
+            opacity: 1;
+        }
+        .hero-label {
+            transition: all 0.3s ease;
+        }
+        .hero-item:hover .hero-label {
+            color: #f0d98d;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            transform: scale(1.05);
+        }
+        .brand-logo-svg {
+            max-width: 60%;
+            max-height: 60%;
+        }
+        .brand-text-logo {
+            font-family: 'Times New Roman', serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #000;
+        }
+        .patek-logo {
+            font-size: 1.8rem;
+            text-align: center;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">E&T</div>
+            <nav>
+                <ul>
+                    <li><a href="E&T Estilo & Tiempo.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li><a href="carrito.html" class="cart-link"><i class="fas fa-shopping-cart"></i> Carrito (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="hero-grid">
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=rolex'">
+                <div class="logo-container">
+                    <svg class="brand-logo-svg" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+                        <text x="100" y="50" font-family="serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#006039">ROLEX</text>
+                        <path d="M 100 10 L 105 20 L 95 20 Z" fill="#006039"/>
+                    </svg>
+                </div>
+                <p class="hero-label">Rolex</p>
+            </div>
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=patek'">
+                <div class="logo-container">
+                    <div class="brand-text-logo patek-logo">
+                        PATEK<br>PHILIPPE
+                    </div>
+                </div>
+                <p class="hero-label">Patek Philippe</p>
+            </div>
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=omega'">
+                <div class="logo-container">
+                    <svg class="brand-logo-svg" viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+                        <text x="100" y="55" font-family="serif" font-size="48" font-weight="bold" text-anchor="middle" fill="#000">Ω</text>
+                    </svg>
+                </div>
+                <p class="hero-label">Omega</p>
+            </div>
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=cartier'">
+                <div class="logo-container">
+                    <div class="brand-text-logo" style="color: #C40E2A;">
+                        Cartier
+                    </div>
+                </div>
+                <p class="hero-label">Cartier</p>
+            </div>
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=audemars'">
+                <div class="logo-container">
+                    <div class="brand-text-logo patek-logo" style="font-size: 1.5rem;">
+                        AUDEMARS<br>PIGUET
+                    </div>
+                </div>
+                <p class="hero-label">AUDEMARS PIGUET</p>
+            </div>
+            <div class="hero-item" onclick="window.location.href='modelos.html?marca=tag'">
+                <div class="logo-container">
+                    <div class="brand-text-logo" style="color: #CC0000;">
+                        TAG HEUER
+                    </div>
+                </div>
+                <p class="hero-label">Tag Heuer</p>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>© 2025 E&T - Estilo & Tiempo. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/carrito.js"></script>
+</body>
+</html>

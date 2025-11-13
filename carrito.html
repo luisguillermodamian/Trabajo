@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - E&T</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .carrito-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .carrito-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .carrito-header h1 {
+            font-size: 2.5rem;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+        }
+        .carrito-vacio {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .carrito-vacio i {
+            font-size: 5rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .carrito-vacio p {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .btn-seguir-comprando {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #d4af37;
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-seguir-comprando:hover {
+            background: #c5a028;
+            transform: translateY(-2px);
+        }
+        .carrito-items {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .carrito-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px 120px 50px;
+            gap: 20px;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .carrito-item:last-child {
+            border-bottom: none;
+        }
+        .item-imagen {
+            font-size: 3rem;
+            text-align: center;
+        }
+        .item-info h3 {
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+        .item-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .item-precio {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d4af37;
+        }
+        .item-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-cantidad {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #d4af37;
+            background: white;
+            color: #d4af37;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-cantidad:hover {
+            background: #d4af37;
+            color: white;
+        }
+        .cantidad-numero {
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+        .btn-eliminar {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-eliminar:hover {
+            transform: scale(1.2);
+        }
+        .carrito-resumen {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .resumen-linea {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .resumen-linea:last-child {
+            border-bottom: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            padding-top: 20px;
+        }
+        .btn-finalizar {
+            width: 100%;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-finalizar:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+        .btn-vaciar {
+            width: 100%;
+            padding: 15px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn-vaciar:hover {
+            background: #c0392b;
+        }
+        @media (max-width: 768px) {
+            .carrito-item {
+                grid-template-columns: 60px 1fr;
+                gap: 15px;
+            }
+            .item-precio,
+            .item-cantidad {
+                grid-column: 2;
+            }
+            .btn-eliminar {
+                grid-column: 2;
+                justify-self: end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">E&T</div>
+            <nav>
+                <ul>
+                <li><a href="E&T Estilo & Tiempo.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li>
+                    <a href="carrito.html" class="cart-link">
+                <i class="fas fa-shopping-cart"></i>
+                Carrito (<span id="cart-count">0</span>) -
+                <span id="cart-total">$0</span>
+            </a>
+        </li>
+        
+    </ul>
+</nav>
+
+        </div>
+    </header>
+    <div class="carrito-container">
+        <div class="carrito-header">
+            <h1><i class="fas fa-shopping-cart"></i> Tu Carrito</h1>
+        </div>
+        <div id="carrito-contenido">
+        </div>
+    </div>
+    <footer>
+        <p>© 2025 E&T - Estilo & Tiempo. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/carrito.js"></script>
+    <script>
+        function formatearPrecio(precio) {
+            return `$${precio.toLocaleString('es-CO')} COP`;
+        }
+        function cargarCarrito() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            const contenido = document.getElementById('carrito-contenido');
+            if (carrito.length === 0) {
+                contenido.innerHTML = `
+                    <div class="carrito-vacio">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Tu carrito está vacío</p>
+                        <a href="productos.html" class="btn-seguir-comprando">
+                            <i class="fas fa-watch"></i> Ver Productos
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+            const subtotal = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            const iva = subtotal * 0.19;
+            const total = subtotal + iva;
+            contenido.innerHTML = `
+                <div class="carrito-items">
+                    ${carrito.map(item => `
+                        <div class="carrito-item">
+                            <div class="item-imagen">⌚</div>
+                            <div class="item-info">
+                                <h3>${item.nombre}</h3>
+                                <p>${item.marca}</p>
+                            </div>
+                            <div class="item-precio">${formatearPrecio(item.precio)}</div>
+                            <div class="item-cantidad">
+                                <button class="btn-cantidad" onclick="cambiarCantidad('${item.id}', -1)">-</button>
+                                <span class="cantidad-numero">${item.cantidad}</span>
+                                <button class="btn-cantidad" onclick="cambiarCantidad('${item.id}', 1)">+</button>
+                            </div>
+                            <button class="btn-eliminar" onclick="eliminarDelCarrito('${item.id}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="carrito-resumen">
+                    <div class="resumen-linea">
+                        <span>Subtotal:</span>
+                        <span>${formatearPrecio(subtotal)}</span>
+                    </div>
+                    <div class="resumen-linea">
+                        <span>IVA (19%):</span>
+                        <span>${formatearPrecio(iva)}</span>
+                    </div>
+                    <div class="resumen-linea">
+                        <span>Total:</span>
+                        <span>${formatearPrecio(total)}</span>
+                    </div>
+                    <button class="btn-finalizar" onclick="finalizarCompra()">
+                        <i class="fas fa-credit-card"></i> Finalizar Compra
+                    </button>
+                    <button class="btn-vaciar" onclick="vaciarCarrito()">
+                        <i class="fas fa-trash-alt"></i> Vaciar Carrito
+                    </button>
+                </div>
+            `;
+        }
+        function cambiarCantidad(id, cambio) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            const index = carrito.findIndex(item => item.id === id);
+            if (index !== -1) {
+                carrito[index].cantidad += cambio;
+                if (carrito[index].cantidad <= 0) {
+                    carrito.splice(index, 1);
+                }
+                localStorage.setItem('carrito', JSON.stringify(carrito));
+                cargarCarrito();
+                actualizarContadorCarrito();
+            }
+        }
+        function eliminarDelCarrito(id) {
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            carrito = carrito.filter(item => item.id !== id);
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            cargarCarrito();
+            actualizarContadorCarrito();
+        }
+        function vaciarCarrito() {
+            if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                localStorage.setItem('carrito', JSON.stringify([]));
+                cargarCarrito();
+                actualizarContadorCarrito();
+            }
+        }
+        function finalizarCompra() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            if (carrito.length === 0) return;
+            alert('¡Gracias por tu compra! En breve recibirás un correo de confirmación.');
+            localStorage.setItem('carrito', JSON.stringify([]));
+            cargarCarrito();
+            actualizarContadorCarrito();
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            cargarCarrito();
+            actualizarContadorCarrito();
+        });
+    </script>
+</body>
+</html>
